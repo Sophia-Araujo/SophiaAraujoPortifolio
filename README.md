@@ -35,39 +35,6 @@ Este portfólio foi desenvolvido para reunir em um só lugar minha trajetória p
 
 ---
 
-## 📁 Estrutura de Pastas
-
-```
-portfolio/
-│
-├── index.html
-│
-├── img/
-│   ├── foto01.jpeg       # Foto do hero
-│   └── foto02.jpeg       # Foto da seção sobre
-│
-├── projetos/
-│   ├── cmo/
-│   ├── uniso/
-│   ├── setec/
-│   ├── blockchainrio/
-│   ├── nasa/
-│   ├── tccds/
-│   ├── tccmeca/
-│   ├── satsconf/
-│   ├── sebrae/
-│   ├── expo/
-│   ├── conexoestech/
-│   └── prefeitura/
-│
-└── cert/
-    ├── aws.png
-    ├── sebrae.jpg
-    └── ...
-```
-
----
-
 ## 🚀 Como rodar localmente
 
 1. Clone o repositório:
