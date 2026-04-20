@@ -1,0 +1,1225 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="icon" type="image/png" href="img/favicon.png" />
+<title>Sophia Araujo · Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+<style>
+/* ─── RESET & BASE ─────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --blue: #4A8FE7;
+  --blue-light: #dbeafe;
+  --dark: #111827;
+  --mid: #6b7280;
+  --light: #f9fafb;
+  --white: #ffffff;
+  --radius: 16px;
+  --shadow: 0 4px 24px rgba(0,0,0,0.07);
+  --shadow-hover: 0 12px 40px rgba(74,143,231,0.18);
+  --ff-display: 'Cormorant Garamond', serif;
+  --ff-body: 'DM Sans', sans-serif;
+  --transition: 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--ff-body);
+  background: var(--white);
+  color: var(--dark);
+  overflow-x: hidden;
+  line-height: 1.7;
+}
+
+/* ─── TYPOGRAPHY ────────────────────────────────── */
+h1, h2, h3 { font-family: var(--ff-display); font-weight: 300; letter-spacing: -0.02em; line-height: 1.1; }
+h2 { font-size: clamp(2.2rem, 5vw, 3.5rem); }
+h3 { font-size: 1.25rem; font-weight: 600; }
+p { color: var(--mid); font-weight: 300; }
+
+/* ─── SCROLL ANIMATIONS ─────────────────────────── */
+.reveal { opacity: 0; transform: translateY(32px); transition: opacity 0.7s ease, transform 0.7s ease; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+.reveal-delay-4 { transition-delay: 0.4s; }
+
+/* ─── NAVBAR ────────────────────────────────────── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1.2rem 5%;
+  background: rgba(255,255,255,0.9);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(0,0,0,0.05);
+  transition: var(--transition);
+}
+.nav-logo {
+  font-family: var(--ff-display);
+  font-size: 1.3rem;
+  font-weight: 400;
+  color: var(--dark);
+  text-decoration: none;
+  letter-spacing: 0.01em;
+}
+.nav-logo span { color: var(--blue); }
+.nav-links { display: flex; gap: 2.5rem; list-style: none; }
+.nav-links a {
+  text-decoration: none; color: var(--mid);
+  font-size: 0.85rem; font-weight: 400; letter-spacing: 0.05em;
+  text-transform: uppercase;
+  position: relative; transition: color 0.3s;
+}
+.nav-links a::after {
+  content: ''; position: absolute; bottom: -4px; left: 0;
+  width: 0; height: 1px; background: var(--blue);
+  transition: width 0.3s;
+}
+.nav-links a:hover { color: var(--dark); }
+.nav-links a:hover::after { width: 100%; }
+
+/* hamburger */
+.hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; padding: 4px; }
+.hamburger span { display: block; width: 24px; height: 1.5px; background: var(--dark); transition: var(--transition); }
+.hamburger.open span:nth-child(1) { transform: rotate(45deg) translate(4.5px, 4.5px); }
+.hamburger.open span:nth-child(2) { opacity: 0; }
+.hamburger.open span:nth-child(3) { transform: rotate(-45deg) translate(4.5px, -4.5px); }
+
+/* mobile menu */
+.mobile-menu {
+  display: none; position: fixed; inset: 0; top: 70px;
+  background: rgba(255,255,255,0.97); backdrop-filter: blur(24px);
+  z-index: 999; flex-direction: column; align-items: center; justify-content: center; gap: 2.5rem;
+}
+.mobile-menu.open { display: flex; }
+.mobile-menu a {
+  font-family: var(--ff-display); font-size: 2.5rem; font-weight: 300;
+  text-decoration: none; color: var(--dark); letter-spacing: -0.01em;
+  transition: color 0.3s;
+}
+.mobile-menu a:hover { color: var(--blue); }
+
+/* ─── HERO ──────────────────────────────────────── */
+#hero {
+  min-height: 100vh;
+  display: flex; align-items: center; justify-content: center;
+  padding: 8rem 5% 4rem;
+  position: relative;
+  overflow: hidden;
+}
+.hero-bg {
+  position: absolute; inset: 0; z-index: 0;
+  background: radial-gradient(ellipse 70% 60% at 70% 50%, #dbeafe44 0%, transparent 70%);
+}
+.hero-content {
+  position: relative; z-index: 1;
+  max-width: 680px;
+  text-align: left;
+  margin-right: 20%;
+}
+.hero-eyebrow {
+  display: inline-block;
+  font-size: 0.78rem; font-weight: 400; letter-spacing: 0.18em;
+  text-transform: uppercase; color: var(--blue);
+  margin-bottom: 1.5rem;
+  opacity: 0; animation: fadeUp 0.8s 0.2s forwards;
+}
+.hero-name {
+  font-family: var(--ff-display);
+  font-size: clamp(3.5rem, 9vw, 7rem);
+  font-weight: 300; line-height: 1;
+  color: var(--dark);
+  opacity: 0; animation: fadeUp 0.8s 0.35s forwards;
+}
+.hero-name em { font-style: italic; color: var(--blue); }
+.hero-subtitle {
+  font-size: 1rem; font-weight: 300; color: var(--mid);
+  margin-top: 1.5rem; max-width: 480px; line-height: 1.8;
+  opacity: 0; animation: fadeUp 0.8s 0.5s forwards;
+}
+.hero-pills {
+  display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.4rem;
+  opacity: 0; animation: fadeUp 0.8s 0.6s forwards;
+}
+.pill {
+  padding: 0.3rem 0.9rem; border-radius: 999px;
+  background: var(--blue-light); color: var(--blue);
+  font-size: 0.78rem; font-weight: 400; letter-spacing: 0.04em;
+}
+.hero-actions {
+  display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 2.5rem;
+  opacity: 0; animation: fadeUp 0.8s 0.75s forwards;
+}
+.btn-primary {
+  padding: 0.85rem 2rem; border-radius: 999px;
+  background: var(--dark); color: var(--white);
+  font-family: var(--ff-body); font-size: 0.85rem; font-weight: 400; letter-spacing: 0.04em;
+  text-decoration: none; border: none; cursor: pointer;
+  transition: background 0.3s, transform 0.3s, box-shadow 0.3s;
+}
+.btn-primary:hover { background: var(--blue); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(74,143,231,0.3); }
+.btn-outline {
+  padding: 0.85rem 2rem; border-radius: 999px;
+  background: transparent; color: var(--dark);
+  font-family: var(--ff-body); font-size: 0.85rem; font-weight: 400; letter-spacing: 0.04em;
+  text-decoration: none; border: 1.5px solid rgba(0,0,0,0.15); cursor: pointer;
+  transition: border-color 0.3s, color 0.3s, transform 0.3s;
+}
+.btn-outline:hover { border-color: var(--blue); color: var(--blue); transform: translateY(-2px); }
+
+.hero-image-wrap {
+  position: absolute; right: 8%; top: 55%; transform: translateY(-50%);
+  width: min(340px, 30vw);
+  opacity: 0; animation: fadeIn 1.2s 0.6s forwards;
+}
+.hero-image-wrap img {
+  width: 100%; border-radius: var(--radius);
+  object-fit: cover; height: 420px;
+  box-shadow: var(--shadow-hover);
+}
+.hero-image-wrap::before {
+  content: ''; position: absolute;
+  top: -20px; left: -20px; right: 20px; bottom: 20px;
+  border: 1px solid var(--blue-light);
+  border-radius: calc(var(--radius) + 8px);
+  z-index: -1;
+}
+
+/* ─── SECTION WRAPPER ───────────────────────────── */
+section { padding: 6rem 5%; }
+.section-label {
+  font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--blue); font-weight: 400; margin-bottom: 0.6rem; display: block;
+}
+.wave-divider {
+  width: 64px; height: 8px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 8'%3E%3Cpath d='M0 4 Q8 0 16 4 Q24 8 32 4 Q40 0 48 4 Q56 8 64 4' fill='none' stroke='%234A8FE7' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat center;
+  background-size: contain;
+  margin: 0.8rem 0 1.5rem;
+}
+
+/* ─── ABOUT ─────────────────────────────────────── */
+#sobre {
+  border-radius: 32px; margin: 0 2%; padding: 3.5rem 6%;
+}
+.about-grid {
+  display: grid;
+  grid-template-columns: 320px 1fr;  
+  gap: 3.5rem;
+  align-items: center;
+}
+.about-img-wrap {
+  position: relative;
+}
+.about-img {
+  width: 100%; border-radius: var(--radius);
+  object-fit: cover; aspect-ratio: 3/4;
+  box-shadow: var(--shadow);
+  display: block;
+}
+.about-img-placeholder {
+  width: 100%;
+  max-height: 800px;        
+  aspect-ratio: unset;     
+  border-radius: var(--radius);
+  background: linear-gradient(135deg, #dbeafe 0%, #eff6ff 50%, #f0f9ff 100%);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 1rem; box-shadow: var(--shadow);
+  overflow: hidden;
+}
+.about-img-placeholder img {
+  width: 100%;
+  height: 800px;           
+  object-fit: cover;
+  border-radius: var(--radius);
+}
+.about-img-placeholder .avatar-ring {
+  width: 100px; height: 100px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--blue) 0%, #93c5fd 100%);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--ff-display); font-size: 2.5rem; font-weight: 300; color: white;
+  box-shadow: 0 8px 32px rgba(74,143,231,0.3);
+}
+.about-img-placeholder p { color: var(--mid); font-size: 0.85rem; }
+.about-badge {
+  position: absolute; bottom: -16px; right: -16px;
+  background: var(--white); border-radius: 14px; padding: 1rem 1.3rem;
+  box-shadow: var(--shadow); display: flex; gap: 0.7rem; align-items: center;
+}
+.about-badge-num { font-family: var(--ff-display); font-size: 2rem; font-weight: 600; color: var(--dark); line-height: 1; }
+.about-badge-text { font-size: 0.75rem; color: var(--mid); line-height: 1.4; }
+.about-text h2 { margin-bottom: 0.8rem; }
+.about-text p { margin-bottom: 0.7rem; font-size: 0.9rem; }
+.about-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 2rem; }
+.tag {
+  padding: 0.4rem 1rem; border-radius: 999px;
+  border: 1px solid rgba(74,143,231,0.25); color: var(--blue);
+  font-size: 0.78rem; font-weight: 400;
+}
+
+/* ─── PROJECTS ──────────────────────────────────── */
+.projects-grid {
+  display: grid; 
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); /* Reduzi para 240px */
+  gap: 1.2rem;
+  margin-top: 2rem;
+}
+.project-card {
+  border-radius: var(--radius); overflow: hidden;
+  background: var(--white); box-shadow: var(--shadow);
+  cursor: pointer; transition: transform var(--transition), box-shadow var(--transition);
+  position: relative;
+}
+.project-card:hover { transform: translateY(-8px); box-shadow: var(--shadow-hover); }
+.project-carousel { position: relative; overflow: hidden; }
+.carousel-track { display: flex; transition: transform 0.5s cubic-bezier(0.25,0.46,0.45,0.94); }
+.carousel-slide { flex: 0 0 100%; }
+.carousel-slide img, 
+.carousel-slide video {
+  width: 100%;
+  height: 240px;
+  object-fit: cover;
+  background: var(--dark);
+  display: block;
+}
+/* Só aplica contain quando for horizontal */
+.carousel-slide img.landscape {
+  object-fit: contain;
+  background: #f1f5f9;
+}
+.carousel-slide .placeholder-img {
+  width: 100%; height: 220px;
+  background: linear-gradient(135deg, var(--blue-light) 0%, #eff6ff 100%);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 2.5rem;
+}
+.carousel-btns {
+  position: absolute; top: 50%; left: 0; right: 0;
+  transform: translateY(-50%);
+  display: flex; justify-content: space-between; padding: 0 0.75rem;
+  opacity: 0; transition: opacity 0.3s;
+}
+.project-card:hover .carousel-btns { opacity: 1; }
+.carousel-btn {
+  width: 32px; height: 32px; border-radius: 50%;
+  background: rgba(255,255,255,0.92); border: none; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.85rem; box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  transition: background 0.2s;
+}
+.carousel-btn:hover { background: var(--blue); color: white; }
+.carousel-dots {
+  position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%);
+  display: flex; gap: 4px;
+}
+.dot {
+  width: 5px; height: 5px; border-radius: 50%;
+  background: rgba(255,255,255,0.6); border: none; cursor: pointer; padding: 0;
+  transition: background 0.2s, transform 0.2s;
+}
+.dot.active { background: white; transform: scale(1.3); }
+.project-info { padding: 0.8rem 1rem;}
+.project-info h3 {font-size: 0.9rem;margin-bottom: 0.2rem;}
+.project-info p {
+  font-size: 0.75rem; 
+  line-height: 1.4;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.project-tags-row { display: flex; gap: 0.4rem; flex-wrap: wrap; margin-bottom: 0.75rem; }
+.project-tag {
+  font-size: 0.6rem; font-weight: 400; text-transform: uppercase; letter-spacing: 0.08em;
+  color: var(--blue); background: var(--blue-light);
+  padding: 0.1rem 0.5rem; border-radius: 999px;
+}
+.project-card h3 { font-size: 1rem; font-family: var(--ff-body); font-weight: 500; color: var(--dark); margin-bottom: 0.4rem; }
+.project-card p { font-size: 0.84rem; line-height: 1.6; }
+.project-expand { position: absolute; top: 0.75rem; right: 0.75rem; opacity: 0; transition: opacity 0.3s; }
+.project-card:hover .project-expand { opacity: 1; }
+.expand-btn {
+  width: 30px; height: 30px; border-radius: 50%;
+  background: var(--dark); color: white; border: none; cursor: pointer;
+  display: flex; align-items: center; justify-content: center; font-size: 0.8rem;
+}
+
+/* ─── EXPERIENCE ────────────────────────────────── */
+#experiencia { background: var(--light); border-radius: 32px; margin: 0 2%; }
+
+.exp-timeline { margin-top: 1rem; }
+
+.exp-card {
+  background: var(--white); border-radius: var(--radius);
+  padding: 2rem; box-shadow: var(--shadow);
+}
+
+.exp-header {
+  display: flex; align-items: center; gap: 1.2rem;
+  margin-bottom: 2rem; padding-bottom: 1.5rem;
+  border-bottom: 1px solid rgba(0,0,0,0.06);
+}
+
+.exp-logo {
+  width: 52px; height: 52px; border-radius: 14px;
+  background: var(--blue-light);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.5rem; flex-shrink: 0;
+}
+
+.exp-company { font-family: var(--ff-body); font-size: 1.05rem; font-weight: 500; color: var(--dark); margin-bottom: 0.2rem; }
+.exp-type { font-size: 0.8rem; color: var(--mid); }
+
+.exp-roles { display: flex; flex-direction: column; gap: 0; }
+
+.exp-role {
+  display: flex; gap: 1.2rem;
+  padding-bottom: 2rem; position: relative;
+}
+
+.exp-role:last-child { padding-bottom: 0; }
+
+.exp-role-dot {
+  width: 12px; height: 12px; border-radius: 50%;
+  background: var(--blue); flex-shrink: 0;
+  margin-top: 0.35rem; position: relative; z-index: 1;
+}
+
+.exp-role::before {
+  content: ''; position: absolute;
+  left: 5px; top: 18px; bottom: 0;
+  width: 1px; background: var(--blue-light);
+}
+
+.exp-role:last-child::before { display: none; }
+
+.exp-role-content { flex: 1; }
+
+.exp-role-header {
+  display: flex; align-items: baseline;
+  justify-content: space-between; flex-wrap: wrap;
+  gap: 0.5rem; margin-bottom: 0.75rem;
+}
+
+.exp-role-title { font-size: 0.95rem; font-weight: 500; color: var(--dark); }
+.exp-date { font-size: 0.78rem; color: var(--blue); }
+
+.exp-desc {
+  list-style: none; display: flex; flex-direction: column; gap: 0.3rem;
+  margin-bottom: 1rem;
+}
+
+.exp-desc li {
+  font-size: 0.88rem; color: var(--mid); padding-left: 1rem; position: relative;
+}
+
+.exp-desc li::before {
+  content: '·'; position: absolute; left: 0; color: var(--blue);
+}
+
+.exp-desc-text { font-size: 0.88rem; color: var(--mid); line-height: 1.7; margin-bottom: 0.6rem; }
+
+.exp-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.75rem; }
+
+.exp-tag {
+  font-size: 0.72rem; padding: 0.2rem 0.7rem; border-radius: 999px;
+  background: var(--blue-light); color: var(--blue); font-weight: 400;
+}
+
+@media (max-width: 640px) {
+  #experiencia { margin: 0; border-radius: 0; }
+  .exp-role-header { flex-direction: column; gap: 0.2rem; }
+}
+
+/* ─── MODAL ─────────────────────────────────────── */
+.modal-overlay {
+  position: fixed; inset: 0; z-index: 2000;
+  background: rgba(17,24,39,0.7); backdrop-filter: blur(8px);
+  display: flex; align-items: center; justify-content: center; padding: 1.5rem;
+  opacity: 0; visibility: hidden; transition: opacity 0.3s, visibility 0.3s;
+}
+.modal-overlay.open { opacity: 1; visibility: visible; }
+.modal {
+  background: var(--white); border-radius: 24px;
+  max-width: 680px; width: 100%; max-height: 90vh; overflow-y: auto;
+  transform: scale(0.92) translateY(24px); transition: transform 0.4s cubic-bezier(0.34,1.56,0.64,1);
+  position: relative;
+}
+.modal-overlay.open .modal { transform: scale(1) translateY(0); }
+.modal-img { width: 100%; height: 280px; object-fit: cover; border-radius: 24px 24px 0 0; display: block; }
+.modal-img-placeholder {
+  width: 100%; height: 280px;
+  background: linear-gradient(135deg, var(--blue-light) 0%, #eff6ff 100%);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 4rem; border-radius: 24px 24px 0 0;
+  overflow: hidden;
+}
+.modal-body { padding: 2rem; }
+.modal-body h3 { font-family: var(--ff-display); font-size: 1.8rem; font-weight: 400; margin-bottom: 0.5rem; }
+.modal-body .modal-context { font-size: 0.8rem; color: var(--blue); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 1rem; }
+.modal-body p { font-size: 0.93rem; margin-bottom: 1.2rem; }
+.modal-tech { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 1rem; }
+.modal-close {
+  position: absolute; top: 1rem; right: 1rem;
+  width: 36px; height: 36px; border-radius: 50%;
+  background: rgba(255,255,255,0.9); border: none; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.1rem; box-shadow: 0 2px 12px rgba(0,0,0,0.15); transition: background 0.2s;
+}
+.modal-close:hover { background: var(--dark); color: white; }
+
+/* ─── CERTIFICATES ──────────────────────────────── */
+#certificados { background: var(--light); border-radius: 32px; margin: 0 2%; }
+.certs-slider-wrap { position: relative; overflow: hidden; margin-top: 3rem; }
+.certs-track {
+  display: flex; gap: 1.2rem;
+  transition: transform 0.5s cubic-bezier(0.25,0.46,0.45,0.94);
+  padding-bottom: 8px;
+}
+.cert-card {
+  flex: 0 0 380px; background: var(--white);
+  border-radius: var(--radius); padding: 2.2rem;
+  box-shadow: var(--shadow); transition: transform var(--transition), box-shadow var(--transition);
+}
+.cert-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-hover); }
+.cert-icon { font-size: 2rem; margin-bottom: 1rem; }
+.cert-icon img {
+  width: 350px;
+  height: 250px;
+  object-fit: cover;
+  border-radius: 16px;
+  display: block;
+}
+.cert-card h3 { font-family: var(--ff-body); font-size: 0.95rem; font-weight: 500; margin-bottom: 0.3rem; }
+.cert-inst { font-size: 0.82rem; color: var(--blue); font-weight: 400; }
+.cert-date { font-size: 0.78rem; color: var(--mid); margin-top: 0.75rem; }
+.slider-controls { display: flex; justify-content: center; gap: 0.75rem; margin-top: 2rem; }
+.slider-btn {
+  width: 40px; height: 40px; border-radius: 50%; border: 1.5px solid rgba(0,0,0,0.12);
+  background: var(--white); cursor: pointer; display: flex; align-items: center; justify-content: center;
+  font-size: 1rem; transition: all 0.3s;
+}
+.slider-btn:hover { border-color: var(--blue); color: var(--blue); background: var(--blue-light); }
+
+/* ─── SERVICES ──────────────────────────────────── */
+.services-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1.2rem;
+  margin-top: 3rem;
+}
+.service-card {
+  padding: 2rem; border-radius: var(--radius);
+  border: 1px solid rgba(0,0,0,0.07);
+  transition: transform var(--transition), box-shadow var(--transition), border-color 0.3s;
+}
+.service-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-hover); border-color: var(--blue-light); }
+.service-icon {
+  width: 52px; height: 52px; border-radius: 14px;
+  background: var(--blue-light); display: flex; align-items: center; justify-content: center;
+  font-size: 1.4rem; margin-bottom: 1.2rem;
+}
+.service-card h3 { font-family: var(--ff-body); font-size: 1rem; font-weight: 500; margin-bottom: 0.5rem; }
+.service-card p { font-size: 0.84rem; line-height: 1.6; }
+
+/* ─── CONTACT ───────────────────────────────────── */
+#contato { background: var(--dark); border-radius: 32px; margin: 0 2%; }
+#contato .section-label { color: #93c5fd; }
+#contato h2 { color: var(--white); }
+#contato .wave-divider { filter: invert(1); }
+.contact-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 5rem; align-items: start; margin-top: 3rem; }
+.contact-info p { color: #9ca3af; font-size: 0.95rem; margin-bottom: 2rem; line-height: 1.8; }
+.contact-links { display: flex; flex-direction: column; gap: 1rem; }
+.contact-link {
+  display: flex; align-items: center; gap: 0.75rem;
+  color: var(--white); text-decoration: none; font-size: 0.9rem;
+  padding: 0.9rem 1.2rem; border-radius: 12px;
+  background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.08);
+  transition: background 0.3s, border-color 0.3s;
+}
+.contact-link:hover { background: rgba(74,143,231,0.2); border-color: rgba(74,143,231,0.4); }
+.contact-link-icon { width: 36px; height: 36px; border-radius: 8px; background: rgba(74,143,231,0.2); display: flex; align-items: center; justify-content: center; font-size: 1rem; }
+form { display: flex; flex-direction: column; gap: 1rem; }
+form input, form textarea {
+  padding: 1rem 1.2rem; border-radius: 12px;
+  border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.05);
+  color: var(--white); font-family: var(--ff-body); font-size: 0.9rem;
+  outline: none; transition: border-color 0.3s;
+}
+form input::placeholder, form textarea::placeholder { color: #6b7280; }
+form input:focus, form textarea:focus { border-color: var(--blue); }
+form textarea { height: 140px; resize: vertical; }
+form button { align-self: flex-start; }
+
+/* ─── FOOTER ────────────────────────────────────── */
+footer {
+  text-align: center; padding: 3rem 5%;
+  font-size: 0.8rem; color: var(--mid);
+}
+footer a { color: var(--blue); text-decoration: none; }
+
+/* ─── ANIMATIONS ────────────────────────────────── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* ─── RESPONSIVE ────────────────────────────────── */
+@media (max-width: 900px) {
+  .hero-image-wrap { display: none; }
+  .hero-content { max-width: 100%;margin-right: 0; }
+  .about-grid {     grid-template-columns: 1fr;gap: 2rem; }
+  .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
+  .about-img-placeholder,
+  .about-img-placeholder img {
+    max-height: 300px;
+    height: 300px;
+    object-position: center 20%;
+  }
+}
+@media (max-width: 640px) {
+  .nav-links { display: none; }
+  .hamburger { display: flex; }
+  section { padding: 4rem 5%; }
+  #sobre, #certificados, #contato { margin: 0 0; border-radius: 0; }
+  .projects-grid { 
+    display: grid; 
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); /* Diminuído de 300px para 260px */
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+  .hero-actions { flex-direction: column; }
+  .btn-primary, .btn-outline { width: 100%; text-align: center; }
+}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script>emailjs.init("dJncdezRTl3yxT-_s");</script>
+</head>
+<body>
+
+<!-- ── NAVBAR ──────────────────────────────────── -->
+<nav>
+  <a href="#hero" class="nav-logo">Sophia Araujo<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="#hero">Sobre</a></li>
+    <li><a href="#experiencia">Experiência</a></li>
+    <li><a href="#projetos">Projetos</a></li>
+    <li><a href="#certificados">Certificados</a></li>
+    <li><a href="#servicos">Serviços</a></li>
+    <li><a href="#contato">Contato</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#hero" onclick="closeMobile()">Sobre</a>
+  <a href="#experiencia" onclick="closeMobile()">Experiência</a>
+  <a href="#projetos" onclick="closeMobile()">Projetos</a>
+  <a href="#certificados" onclick="closeMobile()">Certificados</a>
+  <a href="#servicos" onclick="closeMobile()">Serviços</a>
+  <a href="#contato" onclick="closeMobile()">Contato</a>
+</div>
+
+<!-- ── HERO ────────────────────────────────────── -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <span class="hero-eyebrow">Portfólio Profissional</span>
+    <h1 class="hero-name">Sophia<br><em>Araujo</em><span style="color:var(--blue)">.</span></h1>
+    <p class="hero-subtitle">Conectando o mundo da tecnologia à comunicação: criando conteúdos tech, artes visuais e experiências digitais que são, acima de tudo, claras e incríveis.</p>
+    <div class="hero-pills">
+      <span class="pill">Comunicação em Tecnologia</span>
+      <span class="pill">Design Gráfico</span>
+      <span class="pill">Desenvolvimento Web</span>
+    </div>
+    <div class="hero-actions">
+      <a href="#projetos" class="btn-primary">Ver Projetos</a>
+      <a href="https://www.linkedin.com/in/sophia-araujo1015" target="_blank" class="btn-outline">LinkedIn ↗</a>
+    </div>
+  </div>
+  <div class="hero-image-wrap">
+    <div class="about-img-placeholder" style="aspect-ratio:3/4; border-radius:var(--radius); box-shadow:var(--shadow-hover);">
+      <img src="img/foto01.jpeg" alt="">
+        <div class="about-badge">
+          <div class="about-badge-num">3+</div>
+          <div class="about-badge-text">anos de<br>experiência</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── PROJETOS ─────────────────────────────────── -->
+<section id="projetos">
+  <span class="section-label reveal">Experiências & Trabalhos</span>
+  <h2 class="reveal reveal-delay-1">Projetos em destaque</h2>
+  <div class="wave-divider reveal reveal-delay-2"></div>
+
+  <div class="projects-grid" id="projectsGrid"></div>
+</section>
+
+<!-- ── EXPERIÊNCIA ──────────────────────────────── -->
+<section id="experiencia">
+  <span class="section-label reveal">Trajetória Profissional</span>
+  <h2 class="reveal reveal-delay-1">Experiência</h2>
+  <div class="wave-divider reveal reveal-delay-2"></div>
+
+  <div class="exp-timeline reveal reveal-delay-2">
+
+    <div class="exp-card">
+      <div class="exp-header">
+        <div class="exp-logo">🏛️</div>
+        <div class="exp-company-info">
+          <h3 class="exp-company">Prefeitura Municipal de Sorocaba</h3>
+          <span class="exp-type">Estágio · 1 a 2 anos · No local · Sorocaba, SP</span>
+        </div>
+      </div>
+
+      <div class="exp-roles">
+
+        <div class="exp-role">
+          <div class="exp-role-dot"></div>
+          <div class="exp-role-content">
+            <div class="exp-role-header">
+              <span class="exp-role-title">Design Gráfico · Secretaria de Comunicação</span>
+              <span class="exp-date">fev 2026 – até o presente · 3 meses</span>
+            </div>
+            <ul class="exp-desc">
+              <li>Criação de conteúdo para redes sociais institucionais</li>
+              <li>Produção e edição de vídeos</li>
+              <li>Desenvolvimento de artes digitais</li>
+              <li>Apoio na comunicação de eventos e ações da instituição</li>
+              <li>Foco em engajamento e conexão com o público</li>
+            </ul>
+            <div class="exp-tags">
+              <span class="exp-tag">Design Gráfico</span>
+              <span class="exp-tag">Adobe Photoshop</span>
+              <span class="exp-tag">Adobe Illustrator</span>
+              <span class="exp-tag">Figma</span>
+              <span class="exp-tag">Canva</span>
+              <span class="exp-tag">CapCut</span>
+              <span class="exp-tag">Edição de Vídeo</span>
+              <span class="exp-tag">Social Media</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="exp-role">
+          <div class="exp-role-dot"></div>
+          <div class="exp-role-content">
+            <div class="exp-role-header">
+              <span class="exp-role-title">Desenvolvedora Front-end · Secretaria de Tecnologia</span>
+              <span class="exp-date">mar 2025 – fev 2026 · 1 ano</span>
+            </div>
+            <p class="exp-desc-text">Iniciei na linha de frente do suporte técnico, garantindo estabilidade de infraestrutura e atendimento direto aos usuários. Atuei na manutenção de softwares, instalação de sistemas, configuração de máquinas em domínio, gerenciamento de credenciais no Active Directory e autorização de endereços MAC.</p>
+            <p class="exp-desc-text">Posteriormente progride para o time de desenvolvimento front-end, utilizando Angular para construir aplicações integradas a microsserviços, com foco em automação de processos e consumo de APIs — otimizando o fluxo de trabalho dos servidores e reduzindo erros operacionais no ecossistema digital municipal.</p>
+            <div class="exp-tags">
+              <span class="exp-tag">Angular</span>
+              <span class="exp-tag">TypeScript</span>
+              <span class="exp-tag">APIs REST</span>
+              <span class="exp-tag">Active Directory</span>
+              <span class="exp-tag">Suporte Técnico</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── CERTIFICADOS ────────────────────────────── -->
+<section id="certificados">
+  <span class="section-label reveal">Formação</span>
+  <h2 class="reveal reveal-delay-1">Certificados</h2>
+  <div class="wave-divider reveal reveal-delay-2"></div>
+  <div class="certs-slider-wrap">
+    <div class="certs-track" id="certsTrack"></div>
+  </div>
+  <div class="slider-controls">
+    <button class="slider-btn" id="certPrev">←</button>
+    <button class="slider-btn" id="certNext">→</button>
+  </div>
+</section>
+
+<!-- ── SERVIÇOS ─────────────────────────────────── -->
+<section id="servicos">
+  <span class="section-label reveal">O que ofereço</span>
+  <h2 class="reveal reveal-delay-1">Meus Serviços</h2>
+  <div class="wave-divider reveal reveal-delay-2"></div>
+  <div class="services-grid" id="servicesGrid"></div>
+</section>
+
+<!-- ── CONTATO ──────────────────────────────────── -->
+<section id="contato">
+  <span class="section-label reveal">Fale Comigo</span>
+  <h2 class="reveal reveal-delay-1" style="color:var(--white)">Vamos criar algo<br><em style="color:#93c5fd;font-style:italic">juntos</em></h2>
+  <div class="wave-divider reveal reveal-delay-2"></div>
+  <div class="contact-grid">
+    <div class="contact-info reveal">
+      <p>Estou disponível para projetos freelance, colaborações e oportunidades profissionais. Vamos conversar!</p>
+      <div class="contact-links">
+        <a href="https://www.linkedin.com/in/sophia-araujo1015" target="_blank" class="contact-link">
+          <span class="contact-link-icon">💼</span>
+          <span>LinkedIn — Sophia Araujo</span>
+        </a>
+        <a href="mailto:sophiaaraujoanjos22@gmail.com" class="contact-link">
+          <span class="contact-link-icon">✉️</span>
+          <span>sophiaaraujoanjos22@gmail.com</span>
+        </a>
+      </div>
+    </div>
+    <form class="reveal reveal-delay-2" onsubmit="handleForm(event)">
+      <input type="text" name="from_name" placeholder="Seu nome" required />
+      <input type="email" name="from_email" placeholder="Seu email" required />
+      <textarea name="message" placeholder="Sua mensagem…" required></textarea>
+      <button type="submit" class="btn-primary">Enviar Mensagem</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Sophia Araujo<span style="color:var(--blue)">.</span> — Feito com ♥ &nbsp;·&nbsp; <a href="https://www.linkedin.com/in/sophia-araujo1015" target="_blank">LinkedIn</a></p>
+</footer>
+
+<!-- ── MODAL ────────────────────────────────────── -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+  <div class="modal" id="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div id="modalContent"></div>
+  </div>
+</div>
+
+<script>
+/* ── DATA ─────────────────────────────────────── */
+const projects = [
+  {
+    title: "CMO Summit 2026",
+    context: "Voluntariado & Marketing",
+    description: "Apoio na organização, acolhimento de palestrantes e entrevistas com grandes CMOs do mercado brasileiro de marketing.",
+    tags: ["Marketing", "Eventos", "Comunicação"],
+    tech: ["Produção de Conteúdo", "Relacionamento"],
+    slides: [
+      { type: "img", src: "projetos/cmo/foto01.jpeg" },
+      { type: "img", src: "projetos/cmo/foto02.jpeg" },
+      { type: "img", src: "projetos/cmo/foto03.jpeg" },
+      { type: "img", src: "projetos/cmo/foto04.jpeg" },
+      { type: "video", src: "projetos/cmo/video01.mp4" }
+    ]
+  },
+  {
+    title: "Uniso Quantum Day",
+    context: "Design & Organização Geral",
+    description: "Criação de artes gráficas (windbanners, credenciais, fundos de palco) e gestão do cronograma dos palestrantes durante o evento.",
+    tags: ["Design Gráfico", "Eventos", "Tech"],
+    tech: ["Identidade Visual", "Criação Digital", "Gestão"],
+    slides: [
+      { type: "img", src: "projetos/uniso/foto03.jpeg" },
+      { type: "img", src: "projetos/uniso/foto02.jpeg" },
+      { type: "img", src: "projetos/uniso/foto01.jpeg" },
+      { type: "img", src: "projetos/uniso/foto04.jpeg" },
+      { type: "img", src: "projetos/uniso/foto05.jpeg" },
+      { type: "img", src: "projetos/uniso/foto06.jpeg" },
+      { type: "img", src: "projetos/uniso/foto07.jpeg" },
+      { type: "video", src: "projetos/uniso/video01.mp4" },
+      { type: "img", src: "projetos/uniso/foto08.jpg" },
+      { type: "img", src: "projetos/uniso/foto10.jpeg" },
+      { type: "img", src: "projetos/uniso/foto09.jpg" }
+    ]
+  },
+  {
+    title: "Semana de Tecnologia Fatec",
+    context: "Comissão Organizadora",
+    description: "Liderança na organização do evento, sendo responsável pelo convite e hospitalidade dos palestrantes, captação de patrocinadores e mediação de painéis no palco. Desenvolvi também o website oficial do cronograma para os participantes.",
+    tags: ["Gestão de Eventos", "Tech", "Comunidade"],
+    tech: ["Liderança", "Planejamento", "Logística"],
+    slides: [
+      { type: "img", src: "projetos/setec/foto01.jpeg" },
+      { type: "img", src: "projetos/setec/foto02.jpeg" },
+      { type: "img", src: "projetos/setec/foto03.jpeg" },
+      { type: "img", src: "projetos/setec/foto04.jpeg" },
+      { type: "img", src: "projetos/setec/foto05.jpeg" },
+      { type: "img", src: "projetos/setec/foto06.jpeg" },
+      { type: "img", src: "projetos/setec/foto07.jpeg" },
+      { type: "img", src: "projetos/setec/foto08.jpeg" }
+    ]
+  },
+  {
+    title: "Blockchain Rio 2025",
+    context: "Imersão em Web3",
+    description: "Participação no maior evento de Blockchain da América Latina para explorar novas formas de investir e entender o futuro do ecossistema Web3.",
+    tags: ["Blockchain", "Web3", "Inovação"],
+    tech: ["Networking", "Tendências Tecnológicas"],
+    slides: [
+      { type: "img", src: "projetos/blockchainrio/foto01.jpeg" },
+      { type: "img", src: "projetos/blockchainrio/foto02.jpeg" },
+      { type: "img", src: "projetos/blockchainrio/foto03.jpeg" },
+      { type: "img", src: "projetos/blockchainrio/foto04.jpeg" }
+    ]
+  },
+  {
+    title: "Ana e o Clima Espacial",
+    context: "NASA Space Apps Challenge Sorocaba",
+    description: "Website educativo em formato de livro infantojuvenil focado no impacto do clima espacial na Terra, desenvolvido em equipe multidisciplinar.",
+    tags: ["Hackathon", "Educação", "Web"],
+    tech: ["Inovação", "Design", "Trabalho em Equipe"],
+    slides: [
+      { type: "img", src: "projetos/nasa/foto01.jpeg" },
+      { type: "img", src: "projetos/nasa/foto02.jpeg" },
+      { type: "video", src: "projetos/nasa/video01.mp4" },
+      { type: "img", src: "projetos/nasa/foto03.jpeg" },
+      { type: "img", src: "projetos/nasa/foto04.jpeg" },
+      { type: "img", src: "projetos/nasa/foto05.jpeg" },
+      { type: "img", src: "projetos/nasa/foto06.jpeg" }
+    ]
+  },
+  {
+    title: "Hi School - SaaS Acadêmico",
+    context: "TCC Técnico em Desenvolvimento de Sistemas",
+    description: "Plataforma no-code para organização estudantil, com calendário educacional, fórum de dúvidas por turma e gestão de anotações por matérias.",
+    tags: ["No-Code", "Educação", "SaaS"],
+    tech: ["Bubble", "Design Visual", "Fluxos de Trabalho"],
+    slides: [
+      { type: "img", src: "projetos/tccds/foto01.jpeg" },
+      { type: "img", src: "projetos/tccds/foto02.jpeg" },
+      { type: "img", src: "projetos/tccds/foto03.jpeg" },
+      { type: "img", src: "projetos/tccds/foto04.jpeg" },
+      { type: "img", src: "projetos/tccds/foto05.jpeg" }
+    ]
+  },
+
+  {
+    title: "Satsconf 2025",
+    context: "Ecossistema Bitcoin",
+    description: "Atuação na organização do stand 'Bitcoin Cabuloso', promovendo educação sobre Bitcoin e estabelecendo conexões estratégicas no setor.",
+    tags: ["Bitcoin", "Educação Financeira", "Networking"],
+    tech: ["Comunicação", "Captação de Leads"],
+    slides: [
+      { type: "img", src: "projetos/satsconf/foto01.jpeg" },
+      { type: "img", src: "projetos/satsconf/foto02.jpeg" },
+      { type: "img", src: "projetos/satsconf/foto03.jpeg" },
+      { type: "img", src: "projetos/satsconf/foto04.jpeg" },
+      { type: "img", src: "projetos/satsconf/foto05.jpeg" },
+      { type: "img", src: "projetos/satsconf/foto06.jpeg" }
+    ]
+  },
+  {
+    title: "Eclusa Automatizada",
+    context: "TCC Técnico em Mecatrônica",
+    description: "Sistema autônomo integrando mecânica, eletrônica e programação para simular o controle de nível d'água e passagem de embarcações.",
+    tags: ["Automação", "Robótica", "Hardware"],
+    tech: ["Arduino", "Eletrônica", "Mecânica"],
+    slides: [
+      { type: "img", src: "projetos/tccmeca/foto01.jpeg" },
+      { type: "img", src: "projetos/tccmeca/foto02.jpeg" },
+    ]
+  },
+  {
+    title: "Startup Day Sebrae",
+    context: "Produção de Conteúdo",
+    description: "Captação de vídeos e realização de entrevistas com fundadores e profissionais de destaque no cenário de inovação regional.",
+    tags: ["Startups", "Mídia", "Networking"],
+    tech: ["Entrevistas", "Captação Audiovisual"],
+    slides: [
+      { type: "img", src: "projetos/sebrae/foto01.jpeg" },
+      { type: "img", src: "projetos/sebrae/foto02.jpeg" },
+      { type: "img", src: "projetos/sebrae/foto03.jpeg" },
+      { type: "img", src: "projetos/sebrae/foto04.jpeg" },
+      { type: "video", src: "projetos/sebrae/video01.mp4" }
+    ]
+  },
+  {
+    title: "Campanha Dia das Mulheres - SAAE",
+    context: "Design Institucional",
+    description: "Criação de cartaz comemorativo para o SAAE Sorocaba, focado em valorizar a força e os sonhos das mulheres através de uma estética delicada e empoderada.",
+    tags: ["Design Gráfico", "Photoshop", "Comunicação"],
+    tech: ["Adobe Photoshop", "Identidade Visual", "Composição"],
+    slides: [
+      { type: "img", src: "projetos/cartazDiadasmulheres.jpeg" }
+    ]
+  },
+
+  {
+    title: "Exposição Organismo de Busca",
+    context: "Mídia Digital & Live Paint",
+    description: "Desenvolvimento de diversas peças de eletromídia e banners promocionais para a exposição do artista Marco Aurélio no Pátio Cianê Shopping.",
+    tags: ["Eletromídia", "Design", "Cultura"],
+    tech: ["Social Media Design", "Formatos Digitais", "Divulgação"],
+    slides: [
+      { type: "img", src: "projetos/expo/cartaz.png" },
+      { type: "img", src: "projetos/expo/banner-destaque.png" },
+      { type: "img", src: "projetos/expo/eletromidia-vertical.jpg" },
+      { type: "img", src: "projetos/expo/eletromidia-horizontal.png" },
+      { type: "img", src: "projetos/expo/eletromidia-horizontal01.png" },
+
+    ]
+  },
+
+  {
+    title: "1° Conexões Tech",
+    context: "Organização, Design & Mediação",
+    description: "Responsável pela criação da identidade visual, recepção dos palestrantes e mediação de palco durante as apresentações, garantindo a dinâmica do evento e a conexão entre público e convidados.",
+    tags: ["Eventos", "Mediação", "Design"],
+    tech: ["Comunicação Pública", "Criação Digital", "Gestão de Eventos"],
+    slides: [
+      { type: "img", src: "projetos/conexoestech/cartaz.jpeg" },
+      { type: "video", src: "projetos/conexoestech/video01.mp4" },      
+    ]
+  },
+
+  {
+    title: "Sistema de Planejamento de Salas",
+    context: "Desenvolvimento Front-end (Prefeitura)",
+    description: "Aplicação interna desenvolvida em Angular para gestão de infraestrutura, permitindo o planejamento visual de salas, posicionamento de móveis e controle de ramais.",
+    tags: ["Angular", "UX/UI", "Sistemas Internos"],
+    tech: ["Angular", "TypeScript", "Canvas/SVG", "Frontend"],
+    slides: [
+      { type: "img", src: "projetos/prefeitura/foto01.png" },
+      { type: "img", src: "projetos/prefeitura/foto02.png" },
+      { type: "video", src: "projetos/prefeitura/video01.mp4" },
+      { type: "video", src: "projetos/prefeitura/video02.mp4" }
+    ]
+  },
+];
+
+const certs = [
+  { img: "cert/setec.jpg", name: "Organização da XXXII Semana de Tecnologia", inst: "Fatec Sorocaba", date: "2025" },
+  { img: "cert/ds.jpg", name: "Técnico em Desenvolvimento de Sistemas (AMS)", inst: "Etec Fernando Prestes", date: "2025" }, 
+  { img: "cert/sebrae.jpg", name: "12ª Edição do Startup Day", inst: "Sebrae Startups", date: "2026" },
+  { img: "cert/cmosummit.jpeg", name: "CMO Summit 2026 (Voluntariado)", inst: "Mundo do Marketing e TD", date: "2026" },
+  { img: "cert/RedesIP.jpg", name: "Projetos de Redes IP", inst: "IP Facens", date: "2024" },
+  { img: "cert/BlockchainRio2025.jpg", name: "Blockchain Rio 2025", inst: "Blockchain Rio", date: "2025" },
+  { img: "cert/conexoes.jpg", name: "Organização do I Conexões Tech", inst: "Fatec Sorocaba", date: "2026" },
+  { img: "cert/ComunicaçãoEfetiva.jpg", name: "Comunicação Efetiva", inst: "Santander Open Academy", date: "2025" },
+  { img: "cert/aws.png", name: "AWS Certified Cloud Practitioner", inst: "Amazon Web Services", date: "2026" },
+  { img: "cert/empreendedorismo.jpg", name: "Aperfeiçoamento em Empreendedorismo", inst: "SENAI SP", date: "2023" },
+  { img: "cert/guiomar.jpg", name: "Certificado Aluno Nota 10", inst: "E.E. Profª Guiomar Camolesi Souza", date: "2019" },
+];
+
+const services = [
+  { icon: "💻", title: "Desenvolvimento Web", desc: "Sites e aplicações modernas, responsivas e de alta performance com foco em experiência do usuário." },
+  { icon: "🎨", title: "Design UI/UX", desc: "Interfaces intuitivas e esteticamente refinadas, criadas com foco em usabilidade e identidade visual." },
+  { icon: "📣", title: "Comunicação ", desc: "Mediação de palco, auxílio e gestão de pessoas (como palestrantes e convidados), além de estratégias de comunicação corporativa e posicionamento de marca." },
+  { icon: "🤝", title: "Customer Experience", desc: "Otimização da jornada do cliente e do usuário, garantindo satisfação e fidelização através de processos eficientes." },
+  { icon: "📸", title: "Design Gráfico", desc: "Criação de peças gráficas, materiais editoriais e identidades visuais com apelo moderno e sofisticado." },
+];
+
+/* ── RENDER PROJECTS ────────────────────────── */
+const grid = document.getElementById('projectsGrid');
+projects.forEach((p, i) => {
+  const card = document.createElement('div');
+  card.className = 'project-card reveal' + (i%3===0 ? '' : i%3===1 ? ' reveal-delay-2' : ' reveal-delay-3');
+  const slidesHtml = p.slides.map((s, si) => `
+    <div class="carousel-slide">
+      ${s.type === 'img' 
+        ? `<img src="${s.src}" alt="${p.title}">` 
+        : `<video src="${s.src}" controls muted playsinline></video>`
+      }
+    </div>`).join('');
+  const dotsHtml = p.slides.map((s,si) => `<button class="dot${si===0?' active':''}" data-idx="${si}"></button>`).join('');
+  card.innerHTML = `
+    <div class="project-carousel" data-cur="0">
+      <div class="carousel-track">${slidesHtml}</div>
+      <div class="carousel-btns">
+        <button class="carousel-btn" onclick="carouselPrev(event,this)">←</button>
+        <button class="carousel-btn" onclick="carouselNext(event,this)">→</button>
+      </div>
+      <div class="carousel-dots">${dotsHtml}</div>
+    </div>
+    <div class="project-info">
+      <div class="project-tags-row">${p.tags.map(t=>`<span class="project-tag">${t}</span>`).join('')}</div>
+      <h3>${p.title}</h3>
+      <p>${p.description.slice(0,90)}…</p>
+    </div>
+    <div class="project-expand">
+      <button class="expand-btn" onclick="openModal(event,${i})">↗</button>
+    </div>`;
+  card.addEventListener('click', (e) => {
+    if(!e.target.closest('.carousel-btn') && !e.target.closest('.expand-btn')) openModal(e, i);
+  });
+  grid.appendChild(card);
+});
+
+/* Detecta imagens horizontais e aplica a classe */
+document.querySelectorAll('.carousel-slide img').forEach(img => {
+  img.addEventListener('load', function() {
+    if (this.naturalWidth > this.naturalHeight) {
+      this.classList.add('landscape');
+    }
+  });
+  // Para imagens já cacheadas
+  if (img.complete && img.naturalWidth > img.naturalHeight) {
+    img.classList.add('landscape');
+  }
+});
+
+function carouselPrev(e, btn) {
+  e.stopPropagation();
+  const carousel = btn.closest('.project-carousel');
+  const track = carousel.querySelector('.carousel-track');
+  const slides = carousel.querySelectorAll('.carousel-slide');
+  let cur = parseInt(carousel.dataset.cur) || 0;
+  cur = (cur - 1 + slides.length) % slides.length;
+  carousel.dataset.cur = cur;
+  track.style.transform = `translateX(-${cur*100}%)`;
+  updateDots(carousel, cur);
+}
+function carouselNext(e, btn) {
+  e.stopPropagation();
+  const carousel = btn.closest('.project-carousel');
+  const track = carousel.querySelector('.carousel-track');
+  const slides = carousel.querySelectorAll('.carousel-slide');
+  let cur = parseInt(carousel.dataset.cur) || 0;
+  cur = (cur + 1) % slides.length;
+  carousel.dataset.cur = cur;
+  track.style.transform = `translateX(-${cur*100}%)`;
+  updateDots(carousel, cur);
+}
+function updateDots(carousel, cur) {
+  carousel.querySelectorAll('.dot').forEach((d, i) => d.classList.toggle('active', i===cur));
+}
+
+/* ── MODAL ──────────────────────────────────── */
+function openModal(e, idx) {
+  e.stopPropagation();
+  const p = projects[idx];
+  const slidesHtml = p.slides.map((s, si) => `
+    <div class="modal-carousel-slide" style="flex:0 0 100%;display:flex;align-items:center;justify-content:center;background:#f1f5f9;height:320px;">
+      ${s.type === 'img'
+        ? `<img src="${s.src}" alt="${p.title}" style="max-width:100%;max-height:320px;object-fit:contain;border-radius:24px 24px 0 0;">`
+        : `<video src="${s.src}" controls muted playsinline style="max-width:100%;max-height:320px;object-fit:contain;"></video>`}
+    </div>`).join('');
+
+  const dotsHtml = p.slides.map((_, si) => `
+    <button onclick="modalGoTo(${si})" class="dot${si===0?' active':''}" style="background:rgba(0,0,0,0.25)"></button>
+  `).join('');
+
+  document.getElementById('modalContent').innerHTML = `
+    <div style="position:relative;overflow:hidden;border-radius:24px 24px 0 0;" id="modalCarousel" data-cur="0">
+      <div id="modalTrack" style="display:flex;transition:transform 0.4s ease;">${slidesHtml}</div>
+      ${p.slides.length > 1 ? `
+      <button onclick="modalPrev()" style="position:absolute;left:0.75rem;top:50%;transform:translateY(-50%);width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,0.9);border:none;cursor:pointer;font-size:0.85rem;box-shadow:0 2px 8px rgba(0,0,0,0.15);">←</button>
+      <button onclick="modalNext(${p.slides.length})" style="position:absolute;right:0.75rem;top:50%;transform:translateY(-50%);width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,0.9);border:none;cursor:pointer;font-size:0.85rem;box-shadow:0 2px 8px rgba(0,0,0,0.15);">→</button>
+      <div style="position:absolute;bottom:8px;left:50%;transform:translateX(-50%);display:flex;gap:4px;" id="modalDots">${dotsHtml}</div>` : ''}
+    </div>
+    <div class="modal-body">
+      <p class="modal-context">${p.context}</p>
+      <h3>${p.title}</h3>
+      <p>${p.description}</p>
+      <p><strong style="color:var(--dark)">Tecnologias:</strong></p>
+      <div class="modal-tech">${p.tech.map(t=>`<span class="tag">${t}</span>`).join('')}</div>
+    </div>`;
+  document.getElementById('modalOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function modalGoTo(idx) {
+  const c = document.getElementById('modalCarousel');
+  c.dataset.cur = idx;
+  document.getElementById('modalTrack').style.transform = `translateX(-${idx*100}%)`;
+  document.querySelectorAll('#modalDots .dot').forEach((d,i) => d.classList.toggle('active', i===idx));
+}
+function modalPrev() {
+  const c = document.getElementById('modalCarousel');
+  const total = c.querySelectorAll('.modal-carousel-slide').length;
+  modalGoTo((parseInt(c.dataset.cur) - 1 + total) % total);
+}
+function modalNext(total) {
+  const c = document.getElementById('modalCarousel');
+  modalGoTo((parseInt(c.dataset.cur) + 1) % total);
+}
+function closeModal(e) {
+  if(!e || e.target===document.getElementById('modalOverlay') || e.target.closest('.modal-close')) {
+    document.getElementById('modalOverlay').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+}
+
+/* ── CERTIFICATES ───────────────────────────── */
+const certsTrack = document.getElementById('certsTrack');
+certs.forEach(c => {
+  const card = document.createElement('div');
+  card.className = 'cert-card';
+  card.innerHTML = `<div class="cert-icon"><img src="${c.img}" alt="${c.name}" /></div><h3>${c.name}</h3><div class="cert-inst">${c.inst}</div><div class="cert-date">${c.date}</div>`;
+  certsTrack.appendChild(card);
+});
+let certOffset = 0;
+const certStep = 396;
+document.getElementById('certNext').addEventListener('click', () => {
+  const maxOffset = Math.max(0, certs.length * certStep - certsTrack.parentElement.offsetWidth);
+  certOffset = Math.min(certOffset + certStep, maxOffset);
+  certsTrack.style.transform = `translateX(-${certOffset}px)`;
+});
+document.getElementById('certPrev').addEventListener('click', () => {
+  certOffset = Math.max(0, certOffset - certStep);
+  certsTrack.style.transform = `translateX(-${certOffset}px)`;
+});
+
+/* ── SERVICES ───────────────────────────────── */
+const sGrid = document.getElementById('servicesGrid');
+services.forEach((s, i) => {
+  const card = document.createElement('div');
+  card.className = 'service-card reveal reveal-delay-' + ((i%4)+1);
+  card.innerHTML = `<div class="service-icon">${s.icon}</div><h3>${s.title}</h3><p>${s.desc}</p>`;
+  sGrid.appendChild(card);
+});
+
+/* ── HAMBURGER ──────────────────────────────── */
+document.getElementById('hamburger').addEventListener('click', () => {
+  document.getElementById('hamburger').classList.toggle('open');
+  document.getElementById('mobileMenu').classList.toggle('open');
+});
+function closeMobile() {
+  document.getElementById('hamburger').classList.remove('open');
+  document.getElementById('mobileMenu').classList.remove('open');
+}
+
+/* ── SCROLL REVEAL ──────────────────────────── */
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+/* ── FORM ───────────────────────────────────── */
+function handleForm(e) {
+  e.preventDefault();
+  const btn = e.target.querySelector('button');
+  const form = e.target;
+
+  btn.textContent = 'Enviando…';
+  btn.disabled = true;
+
+  emailjs.send("service_xv9w7i4", "template_qrxt78j", {
+    from_name:  form.querySelector('input[type="text"]').value,
+    from_email: form.querySelector('input[type="email"]').value,
+    message:    form.querySelector('textarea').value
+  })
+  .then(() => {
+    btn.textContent = 'Mensagem enviada! ✓';
+    btn.style.background = '#22c55e';
+    form.reset();
+    setTimeout(() => { 
+      btn.textContent = 'Enviar Mensagem'; 
+      btn.style.background = ''; 
+      btn.disabled = false;
+    }, 4000);
+  })
+  .catch(() => {
+    btn.textContent = 'Erro ao enviar. Tente novamente.';
+    btn.style.background = '#ef4444';
+    btn.disabled = false;
+    setTimeout(() => { 
+      btn.textContent = 'Enviar Mensagem'; 
+      btn.style.background = ''; 
+    }, 4000);
+  });
+}
+</script>
+</body>
+</html>
